@@ -114,7 +114,7 @@ public class SimulationThread {
 				Randomness.beginScenario(it + 1);
 
 				// New SimLog for each simulation (when parallelism is enabled).
-				simLog = new SimLog(startTime, isFirstIteration);
+				simLog = new LatencyLog(startTime, isFirstIteration);
 
 				// Clean output folder if it is the first iteration.
 				if (SimulationParameters.cleanOutputFolder && isFirstIteration && fromIteration == 0) {
