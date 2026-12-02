@@ -24,7 +24,8 @@ import com.mechalikh.pureedgesim.network.DefaultNetworkModel;
 import com.mechalikh.pureedgesim.simulationmanager.DefaultSimulationManager;
 import com.mechalikh.pureedgesim.simulationmanager.Simulation;
 import com.mechalikh.pureedgesim.taskgenerator.DefaultTaskGenerator;
-import com.mechalikh.pureedgesim.taskorchestrator.DefaultOrchestrator; 
+import com.mechalikh.pureedgesim.taskorchestrator.DefaultOrchestrator;
+import com.mechalikh.pureedgesim.taskorchestrator.MyOrchestrator;
 
 public class Example1 {
 	// The scenario files and the results of this example
