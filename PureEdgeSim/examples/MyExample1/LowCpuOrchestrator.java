@@ -1,11 +1,12 @@
-package com.mechalikh.pureedgesim.taskorchestrator;
+package examples;
 
 import com.mechalikh.pureedgesim.datacentersmanager.ComputingNode;
 import com.mechalikh.pureedgesim.simulationengine.Event;
 import com.mechalikh.pureedgesim.simulationmanager.SimulationManager;
 import com.mechalikh.pureedgesim.taskgenerator.Task;
+import com.mechalikh.pureedgesim.taskorchestrator.Orchestrator;
 
-public class LowCpuOrchestrator extends Orchestrator{
+public class LowCpuOrchestrator extends Orchestrator {
 
     /**
      * Creates an orchestrator, registers it with the simulation manager, reads the
