@@ -385,6 +385,7 @@
 					<source>PureEdgeSim/examples/Example28</source>
 					<source>PureEdgeSim/examples/Example29</source>
 					<source>PureEdgeSim/examples/Example30</source>
+					<source>PureEdgeSim/examples/MyExample1</source>>
 							</sources>
 						</configuration>
 					</execution>

@@ -151,7 +151,6 @@ public class DefaultOrchestrator extends Orchestrator {
 
 		return selected;
 	}
-
 	/**
 	 * No-op in the default policy. Subclasses can override it to collect metrics
 	 * when a task completes.
