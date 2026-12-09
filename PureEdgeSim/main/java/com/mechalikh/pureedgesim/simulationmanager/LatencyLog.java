@@ -62,7 +62,7 @@ public class LatencyLog extends SimLog {
         double avgLatency = latencies.isEmpty() ? 0.0 : totalLatency / latencies.size();
         double p95Latency = computePercentile(latencies, 95.0);
         double p99Latency = computePercentile(latencies, 99.0);
-        double maxLatency = Collections.max(latencies);
+        double maxLatency = latencies.isEmpty() ? 0.0 : Collections.max(latencies);
         lastLatencyCsvSuffix = "," + decimalFormat.format(totalLatency)
                 + "," + decimalFormat.format(avgLatency)
                 + "," + decimalFormat.format(p95Latency)

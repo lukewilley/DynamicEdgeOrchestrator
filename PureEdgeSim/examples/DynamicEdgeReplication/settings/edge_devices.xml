@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<edge_devices>
+	<!-- PIXKIT vehicle (UE) based on vendor IPC hardware specs (8-core i9, 32 GB RAM, 500 GB SSD) -->
+	<device arch="x86_64" os="linux" vmm="none">
+		<connectivity>cellular</connectivity>
+		<mobility model="waypoint" waypoints="100,100;300,300">true</mobility>
+		<speed>2.0</speed>
+		<minPauseDuration>0</minPauseDuration>
+		<maxPauseDuration>3</maxPauseDuration>
+		<minMobilityDuration>20</minMobilityDuration>
+		<maxMobilityDuration>50</maxMobilityDuration>
+		<battery>true</battery>
+		<percentage>100</percentage>
+		<batteryCapacity>50.0</batteryCapacity>
+		<initialBatteryLevel>100</initialBatteryLevel>
+		<idleConsumption>2.0</idleConsumption>
+		<maxConsumption>12.0</maxConsumption>
+		<isOrchestrator>false</isOrchestrator>
+		<generateTasks>true</generateTasks>
+		<cores>8</cores>
+		<mips>15000</mips>
+		<ram>32768</ram>
+		<storage>500000</storage>
+	</device>
+</edge_devices>

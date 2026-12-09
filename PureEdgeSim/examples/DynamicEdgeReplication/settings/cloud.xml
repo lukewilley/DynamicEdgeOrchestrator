@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Paper does not use a cloud data center. -->
+<datacenters>
+    <datacenter>
+        <idleConsumption>0</idleConsumption>
+        <maxConsumption>0.1</maxConsumption>
+        <isOrchestrator>false</isOrchestrator>
+        <cores>1</cores>
+        <mips>1000</mips>
+        <ram>1024</ram>
+        <storage>10000</storage>
+    </datacenter>
+</datacenters>

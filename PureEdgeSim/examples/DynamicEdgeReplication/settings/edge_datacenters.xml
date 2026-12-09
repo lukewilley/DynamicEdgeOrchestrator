@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<edge_datacenters>
+	<!-- Zone 1: First co-located gNB + Edge Worker-->
+	<datacenter name="jetson_wkr03">
+		<periphery>true</periphery>
+		<idleConsumption>3</idleConsumption>
+		<maxConsumption>25</maxConsumption>
+		<isOrchestrator>false</isOrchestrator>
+		<location>
+			<x_pos>100</x_pos>
+			<y_pos>100</y_pos>
+		</location>
+		<cores>6</cores>
+		<mips>250000</mips>
+		<ram>8192</ram>
+		<storage>128000</storage>
+	</datacenter>
+
+	<!-- Zone 2: Second co-located gNB + Edge Worker-->
+	<datacenter name="jetson_wkr04">
+		<periphery>true</periphery>
+		<idleConsumption>3</idleConsumption>
+		<maxConsumption>25</maxConsumption>
+		<isOrchestrator>false</isOrchestrator>
+		<location>
+			<x_pos>300</x_pos>
+			<y_pos>300</y_pos>
+		</location>
+		<cores>6</cores>
+		<mips>250000</mips>
+		<ram>8192</ram>
+		<storage>128000</storage>
+	</datacenter>
+	<network_links>
+		<link>
+			<from>jetson_wkr03</from>
+			<to>jetson_wkr04</to>
+		</link>
+		<link>
+			<from>jetson_wkr04</from>
+			<to>jetson_wkr03</to>
+		</link>
+	</network_links>
+</edge_datacenters>
