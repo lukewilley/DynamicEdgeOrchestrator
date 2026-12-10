@@ -21,6 +21,7 @@ public class DynamicEdgeOrchestrator extends Orchestrator {
     private static final String ACTION_HANDOVER = "HANDOVER";
 
     private static class UeState {
+        public double last_log_time;
         String current_node;
         Double rssi_deg_since;
         Double rssi_healthy_since;
@@ -54,6 +55,7 @@ public class DynamicEdgeOrchestrator extends Orchestrator {
     private static final double MIN_SWITCH_GAP_SEC = 5.0;
 
     private static final boolean LOG_DECISIONS = true;
+    private static final double LOG_INTERVAL_SEC = 1.0;
 
     private final Map<Long, UeState> state_ues = new HashMap<>();
     private final Map<Integer, String> nodeByTaskId = new HashMap<>();
@@ -406,7 +408,35 @@ public class DynamicEdgeOrchestrator extends Orchestrator {
 
     @Override
     public void resultsReturned(Task task) {
+        if (task == null || task.getEdgeDevice() == null || simulationManager == null
+                || simulationManager.getSimulation() == null) {
+            return;
+        }
 
+        nodeByTaskId.remove(task.getId());
+        ComputingNode ue = task.getEdgeDevice();
+        long ueId = ue.getId();
+        UeState st = state_ues.get(ueId);
+
+        double now = simulationManager.getSimulation().clock();
+        if (st == null) {
+            return;
+        }
+
+        ComputingNode curr = findNodeByKey(st.current_node);
+        if (curr != null) {
+            double rssi = estimateRssi(ue, curr);
+            System.out.printf(
+                    "[RET t=%.2f ue=%d pos=%s curr=%s dCurr=%.1fm rssi=%.1f hoTotal=%d]%n",
+                    now,
+                    ueId,
+                    formatLocation(ue),
+                    nodeKey(curr),
+                    distanceMeters(ue, curr),
+                    rssi,
+                    handoverCount);
+            st.last_log_time = now;
+        }
     }
 
     @Override
